@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fff8ef" />
+  <meta name="description" content="班主任工作台 · 多班级数据管理、课堂辅助与学生成长记录平台" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+  <title>班主任工作台 v2.3</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <div class="brand">
+        <div class="brand-mark">班</div>
+        <div class="brand-copy">
+          <strong>班主任工作台</strong>
+          <span id="brandClass">我的班级</span>
+        </div>
+      </div>
+
+      <button class="collapse-btn" id="collapseBtn" aria-label="折叠侧边栏" title="折叠侧边栏">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+
+      <nav class="nav-list" id="navList">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">⌂</span><span class="nav-label">工作台</span></button>
+        <button class="nav-item" data-page="attendance"><span class="nav-icon">◷</span><span class="nav-label">考勤管理</span></button>
+        <button class="nav-item" data-page="draw"><span class="nav-icon">◎</span><span class="nav-label">课堂点名</span></button>
+        <button class="nav-item" data-page="scores"><span class="nav-icon">↗</span><span class="nav-label">成绩分析</span></button>
+        <button class="nav-item" data-page="roster"><span class="nav-icon">☷</span><span class="nav-label">学生档案</span></button>
+        <button class="nav-item" data-page="worklog"><span class="nav-icon">≡</span><span class="nav-label">工作日志</span></button>
+        <button class="nav-item" data-page="seating"><span class="nav-icon">▦</span><span class="nav-label">座次表</span></button>
+        <button class="nav-item" data-page="duty"><span class="nav-icon">✓</span><span class="nav-label">值日表</span></button>
+        <button class="nav-item" data-page="calendar"><span class="nav-icon">□</span><span class="nav-label">班级日历</span></button>
+        <button class="nav-item" data-page="committee"><span class="nav-icon">♙</span><span class="nav-label">班委名单</span></button>
+        <button class="nav-item" data-page="parents"><span class="nav-icon">☎</span><span class="nav-label">家长联系方式</span></button>
+        <button class="nav-item" data-page="timetable"><span class="nav-icon">▤</span><span class="nav-label">课程表</span></button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▧</span><span class="nav-label">周月简报</span></button>
+        <button class="nav-item" data-page="import"><span class="nav-icon">⇧</span><span class="nav-label">智能导入</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="teacher-avatar" id="teacherAvatar">师</div>
+        <div class="teacher-copy">
+          <strong id="teacherName">班主任</strong>
+          <span id="teacherRoleClass">班主任 · 当前班级</span>
+        </div>
+        <button class="more-btn" id="moreBtn" aria-label="更多">•••</button>
+        <div class="footer-menu hidden" id="footerMenu">
+          <button data-footer-action="profile">♙ 个人资料</button>
+          <button data-footer-action="class-settings">▦ 班级设置</button>
+          <button data-footer-action="switch-class">⇄ 切换班级</button>
+          <button data-footer-action="transfer">→ 班级交接</button>
+          <button data-footer-action="data">⚙ 数据管理</button>
+          <button data-footer-action="privacy">◉ 隐私模式</button>
+          <button data-footer-action="sync">↻ 立即同步</button>
+          <button data-footer-action="logout" id="logoutMenuBtn">⇥ 退出并清除本机缓存</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-title">
+          <button class="mobile-menu" id="mobileMenu" aria-label="打开导航">☰</button>
+          <div>
+            <p id="pageEyebrow">班级管理中心</p>
+            <h1 id="pageTitle">工作台</h1>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn search-top" id="globalSearchBtn" aria-label="搜索" title="全局搜索">⌕</button>
+          <button class="icon-btn notification-btn" id="notificationBtn" aria-label="通知" title="通知">♢<span class="dot" id="notificationDot"></span></button>
+          <button class="sync-pill" id="syncPill" title="点击查看数据状态">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncText">本地模式</span>
+          </button>
+          <div class="date-chip">
+            <span id="todayWeek">星期四</span>
+            <strong id="todayDate">8月13日</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="page active" id="dashboard-page">
+        <div class="hero-card">
+          <div>
+            <span class="hero-tag" id="stageTag">学前教育阶段</span>
+            <h2 id="heroGreeting">你好，班主任</h2>
+            <p id="heroMessage">班级数据会在这里汇总为今日关注、考勤、待办与课堂辅助信息。</p>
+          </div>
+          <div class="hero-stats">
+            <button class="hero-stat-button" data-dashboard-nav="roster"><span>班级人数</span><strong id="heroStudentCount">0</strong></button>
+            <button class="hero-stat-button" data-dashboard-nav="attendance"><span>今日出勤</span><strong id="heroAttendance">待登记</strong></button>
+            <button class="hero-stat-button" data-dashboard-action="tasks"><span>待办</span><strong id="heroTaskCount">0</strong></button>
+          </div>
+          <div class="hero-decoration" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+
+        <div class="dashboard-focus-grid">
+          <div class="content-card focus-card">
+            <div class="card-title-row"><h3>今日关注</h3><span id="todayAlertCount">0 项待处理</span></div>
+            <div class="alert-list" id="todayAlertList"></div>
+          </div>
+          <div class="content-card quick-draw-card dashboard-rollcall-card">
+            <div class="dashboard-rollcall-head"><div><span class="eyebrow-label">课堂辅助</span><h3>课堂点名</h3><p id="quickDrawHint">每一名当前可参与学生在单次点名中的概率完全相同。</p></div><button class="text-btn" id="quickDrawBtn">打开完整模式 →</button></div>
+            <div class="dashboard-rollcall-result" id="dashboardDrawResult"><span>准备就绪</span><strong>点击开始点名</strong></div>
+            <div class="dashboard-rollcall-controls"><div class="segmented" id="dashboardDrawCount"><button class="active" data-dashboard-draw-count="1">1人</button><button data-dashboard-draw-count="2">2人</button><button data-dashboard-draw-count="3">3人</button><button data-dashboard-draw-count="5">5人</button></div><button class="primary-btn quick-draw-btn" id="dashboardDrawBtn">开始点名</button></div>
+          </div>
+        </div>
+
+        <div class="dashboard-row">
+          <div class="content-card today-card">
+            <div class="card-title-row"><h3>今日待办</h3><button class="text-btn" id="addTaskBtn">+ 新增待办</button></div>
+            <div class="task-list" id="taskList"></div>
+          </div>
+          <div class="content-card activity-card">
+            <div class="card-title-row"><h3>班级动态</h3><span id="activityHint">最近更新</span></div>
+            <div class="activity-list" id="activityList"></div>
+          </div>
+        </div>
+
+        <div class="section-heading">
+          <div><span class="section-dot coral"></span><div><h2>常规工作</h2><p>日常班级管理与课堂秩序</p></div></div>
+          <button class="text-btn" id="todayRecordBtn">查看今日记录 →</button>
+        </div>
+        <div class="card-grid" id="routineGrid"></div>
+
+        <div class="section-heading feature-heading">
+          <div><span class="section-dot yellow"></span><div><h2>特色工作</h2><p>学生成长与班级文化建设</p></div></div>
+          <button class="text-btn" id="semesterPlanBtn">本学期规划 →</button>
+        </div>
+        <div class="card-grid" id="featureGrid"></div>
+      </section>
+
+      <section class="page" id="attendance-page">
+        <div class="page-toolbar">
+          <div><h2>考勤管理</h2><p>按日期登记、查询历史并自动形成周/月与学生个人统计</p></div>
+          <div class="toolbar-actions"><input class="compact-input" id="attendanceDate" type="date"><button class="secondary-btn" id="attendanceTodayBtn">今天</button><button class="primary-btn" id="attendanceEditBtn">登记 / 修改</button></div>
+        </div>
+        <div class="metric-grid" id="attendanceMetrics"></div>
+        <div class="analytics-grid attendance-layout">
+          <div class="content-card section-card"><div class="card-title-row"><h3 id="attendanceListTitle">当日考勤</h3><select id="attendanceStatusFilter"><option value="">全部状态</option><option value="present">正常</option><option value="late">迟到</option><option value="leave">请假</option><option value="absent">缺勤</option></select></div><div id="attendanceDayList"></div></div>
+          <div class="content-card section-card"><div class="card-title-row"><h3>本月概览</h3><input class="compact-input" id="attendanceMonth" type="month"></div><div id="attendanceMonthCalendar" class="mini-calendar"></div></div>
+        </div>
+        <div class="content-card section-card page-block"><div class="card-title-row"><h3>学生个人统计</h3><span>基于已登记考勤自动计算</span></div><div id="attendanceStudentStats"></div></div>
+      </section>
+
+      <section class="page" id="draw-page">
+        <div class="page-toolbar">
+          <div><h2>课堂点名</h2><p>读取真实花名册与今日考勤；所有符合条件学生始终采用严格等概率随机抽取</p></div>
+          <button class="secondary-btn" id="drawResetRoundBtn">重新开始本轮</button>
+        </div>
+        <div class="draw-layout">
+          <div class="content-card draw-stage-card">
+            <div class="draw-status-line"><span id="drawEligibleText">当前可抽选：0人</span><span id="drawExcludedText">已自动排除：0人</span></div>
+            <div class="draw-result" id="drawResult"><span>准备就绪</span><strong>点击开始点名</strong><small>空格键也可以开始下一次点名</small></div>
+            <div class="draw-count-tabs" id="drawCountTabs"><button class="active" data-draw-count="1">1人</button><button data-draw-count="2">2人</button><button data-draw-count="3">3人</button><button data-draw-count="5">5人</button></div>
+            <button class="primary-btn draw-main-btn" id="drawStartBtn">开始点名</button>
+            <div class="draw-quick-actions" id="drawAnswerActions"></div>
+          </div>
+          <div class="content-card section-card draw-settings-card">
+            <h3>点名设置</h3>
+            <input id="drawMode" type="hidden" value="random">
+            <div class="setting-row static-setting"><span>随机算法<small>使用 crypto.getRandomValues() + 无偏拒绝采样；所有候选学生概率完全相同</small></span><strong>严格等概率</strong></div>
+            <label class="setting-row"><span>抽选范围<small>在校学生会自动排除今日请假、缺勤</small></span><select id="drawScope"><option value="onsite">只抽在校学生</option><option value="all">全班抽选</option></select></label>
+            <label class="setting-row"><span>本轮不重复<small>重置本轮不会删除长期历史</small></span><input id="drawNoRepeat" type="checkbox" checked></label>
+            <button class="secondary-btn full-btn" id="drawTempExcludeBtn">临时排除学生</button>
+          </div>
+        </div>
+        <div class="content-card section-card page-block"><div class="card-title-row"><h3>点名历史</h3><div class="segmented" id="drawHistoryRange"><button class="active" data-range="today">今日</button><button data-range="week">本周</button><button data-range="month">本月</button></div></div><div id="drawHistoryStats"></div><div id="drawHistoryList" class="record-list page-block-sm"></div></div>
+      </section>
+
+      <section class="page" id="seating-page">
+        <div class="page-toolbar">
+          <div><h2 id="seatingTitle">班级座次表</h2><p id="seatingSub">按当前学生名单展示 · 点击两个座位可交换</p></div>
+          <div class="toolbar-actions"><button class="secondary-btn" id="seatRulesBtn">排座规则</button><button class="secondary-btn" id="smartSeatsBtn">智能排座</button><button class="secondary-btn" id="shuffleSeatsBtn">随机排座</button><button class="primary-btn" id="saveSeatsBtn">保存调整</button></div>
+        </div>
+        <div class="content-card seating-card">
+          <div class="blackboard">讲 台 / 黑 板</div>
+          <div class="seating-grid" id="seatingGrid"></div>
+          <div class="seating-legend"><span><i class="legend-dot normal"></i>普通座位</span><span><i class="legend-dot focus"></i>重点关注</span><span><i class="legend-dot leader"></i>班干部</span></div>
+        </div>
+      </section>
+
+      <section class="page" id="duty-page">
+        <div class="page-toolbar">
+          <div><h2>本周值日安排</h2><p>学前教育阶段 · 正式安排可随时录入</p></div>
+          <div class="toolbar-actions"><button class="secondary-btn" id="autoDutyBtn">均衡生成下一周</button><button class="secondary-btn" id="dutyHistoryBtn">历史记录</button><button class="secondary-btn" id="printDutyBtn">打印值日表</button><button class="primary-btn" id="editDutyBtn">调整值日表</button></div>
+        </div>
+        <div class="duty-grid" id="dutyGrid"></div>
+      </section>
+
+      <section class="page" id="scores-page">
+        <div class="page-toolbar">
+          <div><h2>成绩管理与分析</h2><p>创建考试、维护科目、CSV 导入并自动计算班级趋势与学生变化</p></div>
+          <div class="toolbar-actions"><select id="examSelect"><option value="">请选择考试</option></select><button class="secondary-btn" id="manageSubjectsBtn">科目管理</button><button class="secondary-btn" id="createExamBtn">新建考试</button><button class="secondary-btn" id="importScoresBtn">导入成绩</button><button class="primary-btn" id="exportScoresBtn">导出报告</button></div>
+        </div>
+        <div class="metric-grid">
+          <div class="metric-card"><span>班级总均分</span><strong id="scoreAvg">—</strong><em id="scoreAvgHint">请选择考试</em></div>
+          <div class="metric-card"><span>最高总分</span><strong id="scoreTop">—</strong><em>按已录入科目计算</em></div>
+          <div class="metric-card"><span>进步人数</span><strong id="scoreProgress">—</strong><em>与上一次考试比较</em></div>
+          <div class="metric-card"><span>优秀率</span><strong id="scoreExcellent">—</strong><em>按满分 85% 阈值</em></div>
+        </div>
+        <div class="analytics-grid">
+          <div class="content-card chart-card"><div class="card-title"><h3>各科平均分</h3><span id="subjectAvgHint">按当前考试</span></div><div id="subjectAverageChart" class="bar-chart-v2"></div></div>
+          <div class="content-card trend-card"><div class="card-title"><h3>班级总均分趋势</h3><span>最近 5 次考试</span></div><div id="classTrendChart" class="line-chart-v2"></div></div>
+        </div>
+        <div class="content-card section-card page-block"><div class="card-title-row"><h3>成绩变化与关注</h3><span>使用客观、克制的教育管理措辞</span></div><div id="scoreAlerts" class="alert-list"></div></div>
+        <div class="content-card section-card page-block"><div class="card-title-row"><h3>学生成绩明细</h3><span id="scoreDetailHint">请选择考试</span></div><div class="table-wrap"><table class="score-table"><thead id="scoreTableHead"></thead><tbody id="scoreTableBody"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="roster-page">
+        <div class="page-toolbar">
+          <div><h2>学生花名册与成长档案</h2><p id="rosterCountText">当前班级 · 共 0 人</p></div>
+          <div class="toolbar-actions"><div class="search-input">⌕<input id="rosterSearch" placeholder="搜索姓名或序号" /></div><button class="secondary-btn" id="importStudentsBtn">导入</button><button class="secondary-btn" id="exportRosterBtn">导出</button><button class="primary-btn" id="addStudentBtn">新增学生</button></div>
+        </div>
+        <div class="content-card table-wrap"><table><thead><tr><th>序号</th><th>姓名</th><th>性别</th><th>住校</th><th>学生标签</th><th>联系电话</th><th>操作</th></tr></thead><tbody id="rosterBody"></tbody></table></div>
+      </section>
+
+      <section class="page" id="worklog-page">
+        <div class="page-toolbar"><div><h2>班主任工作日志</h2><p>统一管理纪律、作业、巡查、班会、家校沟通、成长与班级活动记录</p></div><button class="primary-btn" id="worklogAddBtn">新增记录</button></div>
+        <div class="filter-bar"><input class="compact-input" id="worklogDateFrom" type="date"><input class="compact-input" id="worklogDateTo" type="date"><select id="worklogTypeFilter"><option value="">全部类型</option></select><select id="worklogStudentFilter"><option value="">全部学生</option></select><div class="search-input"><span>⌕</span><input id="worklogSearch" placeholder="搜索标题或内容"></div><button class="secondary-btn" id="worklogClearFilters">清除筛选</button></div>
+        <div class="content-card section-card"><div id="worklogList"></div></div>
+      </section>
+
+      <section class="page" id="calendar-page">
+        <div class="page-toolbar"><div><h2>班级日历</h2><p>统一记录考试、班会、家长会、活动、放假与重要截止事项</p></div><button class="primary-btn" id="calendarAddBtn">新增事件</button></div>
+        <div class="calendar-toolbar"><button class="secondary-btn" id="calendarPrevBtn">← 上月</button><strong id="calendarMonthTitle"></strong><button class="secondary-btn" id="calendarNextBtn">下月 →</button></div>
+        <div class="content-card section-card"><div id="classCalendar" class="class-calendar"></div></div>
+        <div class="content-card section-card page-block"><div class="card-title-row"><h3>近期事件</h3><span>点击可查看 / 编辑</span></div><div id="calendarUpcoming" class="record-list"></div></div>
+      </section>
+
+      <section class="page" id="reports-page">
+        <div class="page-toolbar"><div><h2>周报 / 月报</h2><p>根据已有数据自动生成可靠、可复制的班级工作简报，不依赖 AI API</p></div><div class="segmented" id="reportRange"><button class="active" data-report-range="week">本周</button><button data-report-range="month">本月</button></div></div>
+        <div class="metric-grid" id="reportMetrics"></div>
+        <div class="content-card section-card"><div class="card-title-row"><h3>自动生成简报</h3><div class="toolbar-actions"><button class="secondary-btn" id="copyReportBtn">复制文本</button><button class="primary-btn" id="downloadReportBtn">下载 TXT</button></div></div><textarea class="report-textarea" id="reportText" readonly></textarea></div>
+      </section>
+
+      <section class="page" id="import-page">
+        <div class="page-toolbar">
+          <div><h2>智能导入中心</h2><p>文件读取 → 内容识别 → 字段映射 → 错误检查 → 人工确认 → 正式写入</p></div>
+          <div class="toolbar-actions"><button class="secondary-btn" id="importHistoryBtn">导入记录</button><button class="primary-btn" id="smartImportPickBtn">选择文件</button></div>
+        </div>
+        <div class="import-source-grid">
+          <div class="content-card section-card import-drop-card" id="importDropZone"><strong>拖入或选择文件</strong><p>支持 JPG / PNG / PDF / DOCX / XLS / XLSX / CSV / TXT</p><small>图片与扫描 PDF 需要配置 Supabase Edge Function OCR；结构化/文本文件可直接在浏览器解析。</small><input id="smartImportFile" type="file" class="hidden" accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xls,.xlsx,.csv,.txt,text/plain,text/csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></div>
+          <div class="content-card section-card paste-card"><div class="card-title-row"><h3>粘贴普通文本</h3><button class="secondary-btn" id="parsePasteBtn">分析文本</button></div><textarea id="importPasteText" placeholder="例如：
+01 张三 男 住校
+02 李四 女 走读"></textarea></div>
+        </div>
+        <div class="content-card section-card page-block">
+          <div class="import-stage-head"><div><h3>识别与导入预览</h3><p id="importStageHint">尚未选择文件</p></div><label>导入到 <select id="importTarget"><option value="auto">自动判断</option><option value="students">学生花名册</option><option value="parents">家长通讯录</option><option value="scores">成绩</option><option value="seating">座次表</option><option value="timetable">课程表</option><option value="duty">值日表</option><option value="committee">班委表</option><option value="document">普通文档 / 通知</option></select></label></div>
+          <div id="importPreview"><div class="empty-state">选择文件或粘贴文字后，这里会显示识别结果。系统不会未经确认直接写入数据库。</div></div>
+        </div>
+      </section>
+
+      <section class="page" id="committee-page">
+        <div class="page-toolbar"><div><h2>班委名单</h2><p>职责清晰，支持随时调整</p></div><button class="primary-btn" id="editCommitteeBtn">编辑班委</button></div>
+        <div class="committee-grid" id="committeeGrid"></div>
+      </section>
+
+      <section class="page" id="parents-page">
+        <div class="page-toolbar">
+          <div><h2>家长联系方式</h2><p>信息仅供班级管理使用 · 建议开启隐私模式后投屏</p></div>
+          <div class="toolbar-actions"><div class="search-input">⌕<input id="parentSearch" placeholder="搜索学生或家长" /></div><button class="primary-btn" id="exportParentsBtn">导出通讯录</button></div>
+        </div>
+        <div class="content-card table-wrap"><table><thead><tr><th>学生</th><th>家长姓名</th><th>关系</th><th>联系电话</th><th>微信</th><th>最近沟通</th><th>操作</th></tr></thead><tbody id="parentsBody"></tbody></table></div>
+      </section>
+
+      <section class="page" id="timetable-page">
+        <div class="page-toolbar"><div><h2>班级课程表</h2><p>按当前班级维护课程、任课教师与教室信息</p></div><button class="primary-btn" id="editTimetableBtn">编辑课程表</button></div>
+        <div class="content-card timetable-wrap"><table class="timetable"><thead><tr><th>节次</th><th>星期一</th><th>星期二</th><th>星期三</th><th>星期四</th><th>星期五</th></tr></thead><tbody id="timetableBody"></tbody></table></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="detail-panel" id="detailPanel" aria-hidden="true">
+    <div class="detail-header">
+      <div class="detail-icon" id="detailIcon">✓</div>
+      <div><span id="detailCategory">常规工作</span><h2 id="detailTitle">早读考勤</h2></div>
+      <button class="close-panel" id="closePanel" aria-label="关闭">×</button>
+    </div>
+    <div class="detail-body" id="detailBody"></div>
+    <div class="detail-footer"><button class="secondary-btn" id="panelCancel">关闭</button><button class="primary-btn" id="panelPrimary">新增记录</button></div>
+  </aside>
+
+  <div id="modalRoot"></div>
+  <div class="toast-container" id="toastContainer"></div>
+  <input type="file" id="importFileInput" class="hidden" accept=".json,.csv,.xlsx,.xls,.docx,.pdf,.txt,.jpg,.jpeg,.png,.webp,text/csv,application/json" />
+
+  <div class="login-screen hidden" id="loginScreen">
+    <div class="login-card platform-login-card">
+      <div class="login-logo">班</div>
+      <h1>班主任工作台</h1>
+      <p id="loginIntro">登录后进入自己的班级数据空间。账号认证、密码与 Session 全部由 Supabase Auth 管理。</p>
+      <div class="auth-tabs"><button class="active" data-auth-tab="login">登录</button><button data-auth-tab="register">注册</button></div>
+      <div id="loginForm" class="auth-panel active">
+        <div class="form-field"><label for="loginEmail">邮箱</label><input id="loginEmail" type="email" autocomplete="username" placeholder="teacher@example.com" /></div>
+        <div class="form-field"><label for="loginPassword">密码</label><input id="loginPassword" type="password" autocomplete="current-password" placeholder="请输入密码" /></div>
+        <button class="primary-btn full-btn" id="loginBtn">登录工作台</button>
+        <button class="text-btn auth-link-btn" id="forgotPasswordBtn">忘记密码？</button>
+      </div>
+      <div id="registerForm" class="auth-panel">
+        <div class="form-field"><label for="registerName">姓名 / 昵称</label><input id="registerName" maxlength="40" placeholder="例如：张老师" /></div>
+        <div class="form-field"><label for="registerEmail">邮箱</label><input id="registerEmail" type="email" autocomplete="email" placeholder="teacher@example.com" /></div>
+        <div class="form-field"><label for="registerPassword">密码</label><input id="registerPassword" type="password" autocomplete="new-password" placeholder="至少 6 位，具体规则以 Supabase 设置为准" /></div>
+        <div class="form-field"><label for="registerPassword2">确认密码</label><input id="registerPassword2" type="password" autocomplete="new-password" placeholder="再次输入密码" /></div>
+        <button class="primary-btn full-btn" id="registerBtn">创建账号</button>
+      </div>
+      <div class="login-actions"><button class="secondary-btn" id="localPreviewBtn">独立 Demo（与正式缓存隔离）</button></div>
+      <p class="helper" id="loginHint" style="margin-top:14px">新用户注册后会创建个人资料，并引导创建第一个班级；不会自动进入任何历史项目班级。</p>
+    </div>
+  </div>
+
+  <div id="platformGate"></div>
+
+  <script src="./config.js"></script>
+  <script src="./app.js"></script>
+  <script src="./v22-core.js"></script>
+  <script src="./v22-features.js"></script>
+  <script src="./v23-platform.js"></script>
+  <script src="./v23-import.js"></script>
+  <script src="./v23-bootstrap.js"></script>
+  <script>if ('serviceWorker' in navigator) window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));</script>
+</body>
+</html>

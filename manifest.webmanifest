@@ -1,0 +1,18 @@
+{
+  "name": "班主任工作台",
+  "short_name": "班主任工作台",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fbf7ef",
+  "theme_color": "#fff8ef",
+  "description": "班主任工作台 v2.3：多用户多班级、考勤、成绩、成长档案、课堂点名、智能导入与班主任事务协同",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
